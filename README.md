@@ -8,7 +8,7 @@ This repository documents my learning journey, technical notes, workflows, and p
 
 ## 🌐 Live Blog
 
-- **Published Blog:** [View the Live Blog](https://your-username.github.io/your-repo-name/)
+- **Published Blog:** [View the Live Blog](https://haridass-7.github.io/agentic-ai-vac-blog/)
 - **Deployment:** Hosted via GitHub Pages
 
 ---
