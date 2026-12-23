@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A learning journal covering the first three days of the Agentic AI Engineering Value Added Course.">
+  <title>Agentic AI Engineering | VAC Learning Journal</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a2e;
+      --surface-2: #18233b;
+      --text: #edf2ff;
+      --muted: #aab6d0;
+      --accent: #7c9cff;
+      --accent-2: #54dfc1;
+      --border: rgba(173, 190, 230, .16);
+      --shadow: 0 18px 50px rgba(0,0,0,.24);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(84,223,193,.10), transparent 28rem),
+        radial-gradient(circle at 0% 15%, rgba(124,156,255,.14), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header { padding: 72px 0 48px; }
+    .eyebrow {
+      display: inline-flex; gap: 9px; align-items: center;
+      color: var(--accent-2); font-size: .78rem; font-weight: 800;
+      letter-spacing: .14em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 25px; height: 2px; background: var(--accent-2); }
+    h1 { max-width: 900px; margin: 18px 0 16px; font-size: clamp(2.3rem, 6vw, 4.7rem); line-height: 1.06; letter-spacing: -.045em; }
+    .subtitle { max-width: 760px; color: var(--muted); font-size: 1.12rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .pill {
+      border: 1px solid var(--border); background: rgba(18,26,46,.7);
+      color: #dce5ff; border-radius: 999px; padding: 7px 13px; font-size: .84rem;
+    }
+    .hero-note {
+      margin-top: 32px; padding: 17px 20px; border: 1px solid rgba(84,223,193,.25);
+      border-left: 3px solid var(--accent-2); border-radius: 12px;
+      background: rgba(84,223,193,.06); color: #d8f8f0; max-width: 820px;
+    }
+    .layout { display: grid; grid-template-columns: 245px minmax(0,1fr); gap: 34px; align-items: start; padding-bottom: 80px; }
+    aside {
+      position: sticky; top: 22px; padding: 20px; border: 1px solid var(--border);
+      background: rgba(18,26,46,.82); border-radius: 18px; box-shadow: var(--shadow);
+    }
+    aside h2 { margin: 0 0 12px; font-size: .9rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+    aside a { display: block; text-decoration: none; color: #d7e0f6; padding: 7px 0; font-size: .92rem; }
+    aside a:hover { color: var(--accent-2); }
+    main { min-width: 0; }
+    section, .intro-card {
+      margin-bottom: 22px; padding: clamp(22px, 4vw, 34px);
+      border: 1px solid var(--border); border-radius: 20px;
+      background: linear-gradient(145deg, rgba(24,35,59,.94), rgba(18,26,46,.94));
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 16px; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.25; }
+    h3 { margin: 25px 0 8px; color: #dfe7ff; font-size: 1.12rem; }
+    p { color: #c5cee2; margin: 0 0 14px; }
+    ul { color: #c5cee2; padding-left: 22px; margin: 10px 0 18px; }
+    li { padding: 3px 0; }
+    .day-label { color: var(--accent-2); font-size: .76rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 800; }
+    .project {
+      margin: 17px 0; padding: 19px; border: 1px solid var(--border);
+      border-radius: 14px; background: rgba(9,15,29,.35);
+    }
+    .project h3 { margin-top: 0; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 13px 0 3px; }
+    .tag { font-size: .75rem; color: #cbd8ff; border: 1px solid rgba(124,156,255,.25); background: rgba(124,156,255,.09); padding: 4px 9px; border-radius: 999px; }
+    .workflow {
+      display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 16px 0;
+    }
+    .workflow div { padding: 14px; border-radius: 12px; background: rgba(124,156,255,.08); border: 1px solid rgba(124,156,255,.18); }
+    .workflow strong { display: block; color: #e3eaff; margin-bottom: 4px; }
+    .workflow span { color: var(--muted); font-size: .9rem; }
+    .tech-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tech-grid span { padding: 8px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: #dce5ff; font-size: .88rem; }
+    .takeaway { border-left: 3px solid var(--accent); padding-left: 15px; margin: 18px 0 0; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0 45px; color: var(--muted); text-align: center; font-size: .88rem; }
+    @media (max-width: 780px) {
+      header { padding-top: 48px; }
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static; }
+      aside nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 14px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 26px, 1100px); }
+      .workflow { grid-template-columns: 1fr; }
+      section, .intro-card { border-radius: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="eyebrow">Value Added Course · Learning Journal</div>
+    <h1>Agentic AI Engineering</h1>
+    <p class="subtitle">Building Intelligent, Autonomous and Multi-Agent Systems</p>
+    <div class="meta">
+      <span class="pill">Four-Day VAC Programme</span>
+      <span class="pill">Progress documented: Days 1–3</span>
+      <span class="pill">Generative AI · Agents · RAG · MCP</span>
+    </div>
+    <div class="hero-note">
+      This blog documents the sessions and practical learning from the first three days of the training. The fourth day is not included because it has not yet been completed.
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <aside>
+      <h2>On this page</h2>
+      <nav>
+        <a href="#overview">Introduction</a>
+        <a href="#day1">Day 1</a>
+        <a href="#day2">Day 2</a>
+        <a href="#day3">Day 3</a>
+        <a href="#technologies">Technologies</a>
+        <a href="#outcomes">Learning outcomes</a>
+        <a href="#conclusion">Conclusion</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="overview">
+        <div class="day-label">Overview</div>
+        <h2>Introduction</h2>
+        <p>Our college organized a four-day Value Added Course (VAC) titled <strong>“Agentic AI Engineering – Building Intelligent, Autonomous and Multi-Agent Systems.”</strong> The programme introduces students to emerging Artificial Intelligence technologies and provides practical exposure to developing intelligent and autonomous AI applications.</p>
+        <p>The training covers Generative AI, Large Language Models (LLMs), Agentic AI, Retrieval-Augmented Generation (RAG), Model Context Protocol (MCP), and Multi-Agent Systems. It also introduces practical tools and technologies such as Python, Google Colab, n8n, OpenAI, GitHub, and external APIs.</p>
+        <p>This blog highlights the concepts explored, practical activities, and technical knowledge gained during the first three days of the training.</p>
+      </section>
+
+      <section id="day1">
+        <div class="day-label">Day 01 · Generative AI and LLM Fundamentals</div>
+        <h2>Understanding Generative AI and Large Language Models</h2>
+        <p>The first day focused on the fundamentals of Artificial Intelligence and the evolution of modern AI technologies. We explored how AI systems learn, process information, and generate useful outputs.</p>
+        <h3>Topics covered</h3>
+        <ul>
+          <li>Introduction to Artificial Intelligence, Machine Learning, and Deep Learning.</li>
+          <li>Generative AI and Large Language Models (LLMs).</li>
+          <li>Transformer architecture, encoding, and decoding.</li>
+          <li>Tokenization and context windows.</li>
+          <li>Image recognition and object detection.</li>
+          <li>Semantic segmentation and instance segmentation.</li>
+          <li>Introduction to Agentic AI and autonomous systems.</li>
+          <li>RAG agents and Agentic RAG.</li>
+          <li>Basics of n8n and Zapier workflow automation.</li>
+        </ul>
+        <p>We learned how Large Language Models process information and generate human-like responses. We also discussed how AI agents differ from traditional chatbots and how workflow automation tools connect different applications.</p>
+        <div class="takeaway"><strong>Key takeaway:</strong> Built a foundation in Generative AI, LLM concepts, computer vision terminology, autonomous agents, and workflow automation.</div>
+      </section>
+
+      <section id="day2">
+        <div class="day-label">Day 02 · AI Agent Development and Intelligent Automation</div>
+        <h2>Exploring n8n and Automated AI Workflows</h2>
+        <p>The second day focused on developing AI-powered workflows using n8n and understanding how different services can be integrated into intelligent applications.</p>
+        <h3>Topics covered</h3>
+        <ul>
+          <li>Introduction to n8n workflow automation.</li>
+          <li>Understanding different types of nodes.</li>
+          <li>Working with triggers and HTTP Request nodes.</li>
+          <li>Webhook configuration and REST API integration.</li>
+          <li>Understanding RAG and RAG agents in more detail.</li>
+          <li>Session management in websites.</li>
+          <li>Planning AI-powered workflows for given problem statements.</li>
+        </ul>
+        <p>An important activity involved analysing project problem statements and planning suitable solutions using n8n. We identified the required technologies, explored the relevant nodes, and considered how different components could be connected to build automated AI-powered applications.</p>
+        <div class="takeaway"><strong>Key takeaway:</strong> Learned the role of nodes, triggers, webhooks, APIs, and workflow planning in building connected applications.</div>
+      </section>
+
+      <section id="day3">
+        <div class="day-label">Day 03 · Practical AI Projects, RAG Applications and MCP</div>
+        <h2>Exploring Real-World Agentic AI Applications</h2>
+        <p>The third day focused on practical Agentic AI applications and how AI agents can interact with external tools and knowledge sources. We explored several project concepts and a GitHub integration workflow using MCP in n8n.</p>
+
+        <article class="project">
+          <h3>1. AI Course Assistant – n8n Multi-Tech RAG Workflow</h3>
+          <p>An AI-powered assistant designed to answer student questions using uploaded course materials. The proposed workflow combines document processing and multiple input methods to make learning resources easier to access.</p>
+          <div class="tag-row"><span class="tag">n8n</span><span class="tag">RAG</span><span class="tag">OCR</span><span class="tag">PDF Extraction</span><span class="tag">Whisper Speech-to-Text</span></div>
+          <p>The concept demonstrates how information can be extracted from documents and used as reference context when responding to student questions.</p>
+        </article>
+
+        <article class="project">
+          <h3>2. Student Research Assistant – n8n Workflow</h3>
+          <p>An AI-powered research assistant built around an interactive chat interface and an AI Agent. It maintains conversational context and can retrieve external information, such as Wikipedia content, through HTTP requests.</p>
+          <div class="tag-row"><span class="tag">n8n</span><span class="tag">AI Agent</span><span class="tag">Conversational Memory</span><span class="tag">Wikipedia</span><span class="tag">HTTP Request</span></div>
+          <p>This workflow illustrates how an agent can support student research by combining conversation history with information from external sources.</p>
+        </article>
+
+        <article class="project">
+          <h3>3. College Handbook Assistant – Agentic RAG with n8n</h3>
+          <p>A document-based AI chatbot designed to answer student queries using information from college handbook PDF documents. It uses n8n, OpenAI, and Retrieval-Augmented Generation to retrieve relevant document content before generating an answer.</p>
+          <div class="tag-row"><span class="tag">n8n</span><span class="tag">OpenAI</span><span class="tag">RAG</span><span class="tag">PDF Documents</span><span class="tag">Knowledge Retrieval</span></div>
+          <p>This approach helps ground responses in the available institutional documents rather than relying only on general model knowledge.</p>
+        </article>
+
+        <article class="project">
+          <h3>4. Connecting an AI Agent to GitHub Using MCP Client in n8n</h3>
+          <p>Another practical implementation explored during the training was connecting an AI Agent directly to GitHub repositories using the <strong>Model Context Protocol (MCP)</strong>. Instead of creating a separate REST API workflow for every operation, the MCP Client Tool allows the agent to discover and use the tools exposed by the connected GitHub MCP server.</p>
+
+          <h3>Workflow components</h3>
+          <div class="workflow">
+            <div><strong>Chat Trigger</strong><span>Receives questions and requests about GitHub repositories through a chat interface.</span></div>
+            <div><strong>AI Agent</strong><span>Interprets the user's request and decides when an external tool is needed.</span></div>
+            <div><strong>OpenAI Chat Model + Simple Memory</strong><span>Provides language-model reasoning and retains conversational context for follow-up questions.</span></div>
+            <div><strong>MCP Client Tool</strong><span>Connects the agent to GitHub's remote MCP server using HTTP Streamable transport.</span></div>
+          </div>
+
+          <h3>GitHub MCP configuration</h3>
+          <p>We explored the authentication and connection settings required to connect n8n with the GitHub MCP endpoint. The configuration process included:</p>
+          <ul>
+            <li>Generating a GitHub Personal Access Token (PAT) with only the permissions required.</li>
+            <li>Configuring the remote GitHub MCP server endpoint.</li>
+            <li>Selecting <strong>HTTP Streamable</strong> as the transport method.</li>
+            <li>Choosing <strong>Bearer Auth</strong> and storing the token as an n8n credential.</li>
+            <li>Enabling the required GitHub tools for the AI Agent.</li>
+          </ul>
+          <p>We also examined common authentication issues, including missing authorization headers, expired tokens, and insufficient repository permissions.</p>
+
+          <h3>Key learning points</h3>
+          <ul>
+            <li>Understanding the purpose of Model Context Protocol.</li>
+            <li>Connecting GitHub with an AI Agent through an MCP Client Tool.</li>
+            <li>Understanding HTTP Streamable transport and Bearer Authentication.</li>
+            <li>Using Personal Access Tokens with appropriately limited permissions.</li>
+            <li>Managing credentials securely instead of hardcoding tokens in prompts or public repositories.</li>
+            <li>Exploring how an agent can use the GitHub tools made available through the MCP connection.</li>
+          </ul>
+          <p>This integration demonstrated how MCP can provide AI agents with a structured way to access external tools and services.</p>
+          <div class="tag-row"><span class="tag">MCP</span><span class="tag">GitHub</span><span class="tag">n8n</span><span class="tag">OpenAI</span><span class="tag">Bearer Auth</span><span class="tag">HTTP Streamable</span></div>
+        </article>
+
+        <div class="takeaway"><strong>Key takeaway:</strong> Explored document-based RAG assistants, conversational research agents, and MCP-based integration between AI agents and GitHub.</div>
+      </section>
+
+      <section id="technologies">
+        <div class="day-label">Tools and concepts</div>
+        <h2>Technologies Explored</h2>
+        <p>The following technologies and concepts were introduced or explored during the first three days:</p>
+        <div class="tech-grid">
+          <span>Generative AI</span><span>Large Language Models</span><span>Python</span><span>Google Colab</span>
+          <span>n8n</span><span>Zapier</span><span>OpenAI</span><span>RAG</span><span>OCR</span>
+          <span>PDF Extraction</span><span>Whisper</span><span>GitHub</span><span>MCP</span>
+          <span>REST APIs</span><span>Conversational Memory</span><span>AI Agents</span>
+        </div>
+      </section>
+
+      <section id="outcomes">
+        <div class="day-label">What I learned</div>
+        <h2>Learning Outcomes</h2>
+        <p>The first three days provided valuable exposure to modern AI engineering concepts and their practical applications. The main learning outcomes were:</p>
+        <ul>
+          <li>Understanding the fundamentals of Generative AI and Large Language Models.</li>
+          <li>Learning the basic architecture and purpose of Agentic AI systems.</li>
+          <li>Exploring workflow automation using n8n.</li>
+          <li>Understanding API integration and external tool connectivity.</li>
+          <li>Exploring RAG-based knowledge assistants.</li>
+          <li>Understanding conversational memory and context management.</li>
+          <li>Learning how MCP connects AI agents with external applications such as GitHub.</li>
+          <li>Recognising the importance of secure authentication and credential management.</li>
+        </ul>
+      </section>
+
+      <section id="conclusion">
+        <div class="day-label">Reflection</div>
+        <h2>Conclusion</h2>
+        <p>The first three days of the Value Added Course on Agentic AI Engineering provided an informative and practical learning experience. Through the sessions and project explorations, we gained an understanding of how modern AI systems can retrieve information, automate workflows, interact with external applications, and use tools through intelligent agents.</p>
+        <p>Exploring the AI Course Assistant, Student Research Assistant, College Handbook Assistant, and GitHub MCP integration helped connect theoretical concepts with practical use cases. The training increased our interest in Generative AI, Agentic AI, and developing intelligent applications that address real-world problems.</p>
+        <p><strong>This blog records the learning completed through Day 3. The remaining training activities will be documented separately after completion.</strong></p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap">Agentic AI Engineering · Value Added Course Learning Journal</div>
+  </footer>
+</body>
+</html>
